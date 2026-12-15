@@ -64,4 +64,4 @@ SELECT
 FROM public.wa_fn_usec
 WHERE "Churn" = 'Yes';
 -- Achado: Os clientes que cancelaram (26,5% da base) representavam 30,5% da receita mensal,
--- R$ 139.130,84 por mês. Ou seja, quem cancela pagava em média mais por mês do que quem ficou.
+-- US$ 139.130,84 por mês. Ou seja, quem cancela pagava em média mais por mês do que quem ficou.
