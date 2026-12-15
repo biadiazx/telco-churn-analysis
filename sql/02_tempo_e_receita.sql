@@ -56,3 +56,12 @@ ORDER BY
 	status_cliente;
 -- Achado: Quanto mais tempo de casa, menos cancelamento. A taxa cai em todas as faixas de 52,94% para 9,51%,
 -- sendo mais de 5 vezes maior nos primeiros 6 meses.
+
+-- 3. Receita mensal perdida com os cancelamentos
+--    Quanto a operadora deixa de receber por mês com os clientes que cancelaram?
+SELECT
+	SUM("MonthlyCharges") AS receita_mensal_perdida
+FROM public.wa_fn_usec
+WHERE "Churn" = 'Yes';
+-- Achado: Os clientes que cancelaram (26,5% da base) representavam 30,5% da receita mensal,
+-- R$ 139.130,84 por mês. Ou seja, quem cancela pagava em média mais por mês do que quem ficou.
