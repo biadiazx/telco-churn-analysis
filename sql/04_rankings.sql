@@ -8,3 +8,22 @@
 -- Pré-requisito: rodar antes o 00_correcao_tipos.sql (TotalCharges como numeric).
 -- Base: Telco Customer Churn (IBM) | SGBD: PostgreSQL
 -- ----------------------------------------------------------------------------
+
+-- 1. RANK risco por forma de pagamento ("PaymentMethod")
+-- Qual forma de pagamento tem o maior risco de cancelamento?
+
+WITH risco_por_pagamento AS (
+SELECT 
+	"PaymentMethod" AS forma_pagamento,
+	"Churn" AS status_cliente,
+	COUNT(*) AS total_clientes,
+	SUM(COUNT(*)) OVER(PARTITION BY "PaymentMethod") AS total_pagamento,
+	ROUND(COUNT(*) * 100.0/SUM(COUNT(*)) OVER(PARTITION BY "PaymentMethod"),2) AS taxa_pct
+FROM public.wa_fn_usec 
+GROUP BY 
+	"PaymentMethod",
+	"Churn"
+)
+-- etapa 2: ranking de risco
+SELECT*
+FROM risco_por_pagamento
