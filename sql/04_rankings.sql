@@ -1,0 +1,10 @@
+-- ----------------------------------------------------------------------------
+-- DOSSIÊ EXECUTIVO: Quais grupos de clientes têm mais risco de cancelar, em ordem?
+-- Objetivo: Dar uma posição a cada grupo do mais arriscado ao menos arriscado de cancelamento
+-- utilizando a função RANK para testar:
+--           RANK risco por forma de pagamento ("PaymentMethod")
+--           RANK risco por tipos de contrato ("Contract")
+--           RANK das 5 faixas de tempo de casa pela taxa de cancelamento ("tenure")
+-- Pré-requisito: rodar antes o 00_correcao_tipos.sql (TotalCharges como numeric).
+-- Base: Telco Customer Churn (IBM) | SGBD: PostgreSQL
+-- ----------------------------------------------------------------------------
