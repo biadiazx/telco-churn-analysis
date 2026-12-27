@@ -38,3 +38,31 @@ ORDER BY posicao_risco;
 -- Isso pode indicar que a burocracia de não ser automático interfere na taxa de cancelamento, mas o
 -- Mailed check, que também não é automático, ficou em 2º com 19,11%, então devemos analisar o que
 -- explica essa diferença.
+
+-- 2. RANK risco por tipo de contrato ("Contract")
+--    Qual tipo de contrato tem o maior risco de cancelamento?
+WITH risco_por_contrato AS (
+	SELECT
+		"Contract" AS tipo_contrato,
+		"Churn" AS status_cliente,
+		COUNT(*) AS total_clientes,
+		SUM(COUNT(*)) OVER(PARTITION BY "Contract") AS total_contrato,
+		ROUND(COUNT(*) * 100.0 / SUM(COUNT(*)) OVER(PARTITION BY "Contract"), 2) AS taxa_pct
+	FROM public.wa_fn_usec
+	GROUP BY
+		"Contract",
+		"Churn"
+)
+-- etapa 2: ranking de risco de cancelamento por tipo de contrato
+SELECT
+	tipo_contrato,
+	taxa_pct,
+	RANK() OVER(ORDER BY taxa_pct DESC) AS posicao_risco
+FROM risco_por_contrato
+WHERE status_cliente = 'Yes'
+ORDER BY posicao_risco;
+
+-- Achado: 1º lugar (Month-to-month, 42,71%) na posição de risco e o 3º lugar (Two year, 2,83%).
+-- Cerca de 15 vezes de diferença na taxa de cancelamento entre Month-to-month e Two year.
+-- Isso pode indicar que a falta de fidelidade no contrato mês a mês tem relação com a taxa de
+-- cancelamento, já que o cliente pode sair a qualquer momento.
